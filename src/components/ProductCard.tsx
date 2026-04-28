@@ -1,4 +1,3 @@
-import { useSelector } from "react-redux";
 import { useState, useContext } from "react";
 import { CartContext } from "../contexts/cartContext";
 import { motion } from "motion/react";
@@ -10,47 +9,43 @@ function ProductCard() {
   const { handleCart, cartItems, updateCartItem } = useContext(CartContext);
   const { reduceAnimations } = useAnimationOptimization();
 
-  const { products, productsStatus, productsError } = useSelector(
-    (state) => state.fetchAllProductsState,
-  );
-
-  if (productsStatus === "loading") {
-    return (
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        className="flex items-center justify-center min-h-screen"
-      >
-        <motion.div
-          animate={reduceAnimations ? {} : { rotate: 360 }}
-          transition={
-            reduceAnimations
-              ? {}
-              : { duration: 2, repeat: Infinity, ease: "linear" }
-          }
-          className="w-16 h-16 border-4 border-blue-300 border-t-blue-600 rounded-full"
-        />
-      </motion.div>
-    );
-  }
-
-  if (productsStatus === "failed") {
-    return (
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="flex items-center justify-center min-h-screen"
-      >
-        <h3 className="text-2xl font-semibold text-red-600">
-          Error: {productsError}
-        </h3>
-      </motion.div>
-    );
-  }
+  // STATIC PRODUCTS — NO API / NO REDUX
+  const products = [
+    {
+      id: 1,
+      title: "Static Product One",
+      price: 19.99,
+      image:
+        "https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=600",
+      caption: "A nice static product",
+      details: "This is a fixed product with no dynamic data.",
+      stock: 10,
+    },
+    {
+      id: 2,
+      title: "Static Product Two",
+      price: 29.99,
+      image:
+        "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?q=80&w=600",
+      caption: "Simple, clean and static.",
+      details: "Useful example product with static attributes.",
+      stock: 4,
+    },
+    {
+      id: 3,
+      title: "Static Product Three",
+      price: 9.99,
+      image:
+        "https://images.unsplash.com/photo-1503602642458-232111445657?q=80&w=600",
+      caption: "Affordable and static",
+      details: "Completely hardcoded product card data.",
+      stock: 0,
+    },
+  ];
 
   return (
     <div className="z-0 min-h-screen bg-gradient-to-br from-gray-50 via-blue-50 to-purple-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 p-4 sm:p-6 lg:p-8 relative overflow-hidden transition-colors duration-300">
-      {/* Animated background elements - disabled on reduced motion */}
+      {/* Background animation */}
       {!reduceAnimations && (
         <>
           <motion.div
@@ -77,7 +72,7 @@ function ProductCard() {
         transition={{ duration: 0.5 }}
         className="grid grid-cols-2 xs:grid-cols-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-2 xs:gap-3 sm:gap-4 md:gap-5 lg:gap-6 max-w-full mx-auto"
       >
-        {products?.map((product, idx) => {
+        {products.map((product, idx) => {
           const isHovered = hoveredId === product.id;
           const itemInCart = (cartItems[product.id] ?? 0) > 0;
           const staggerDelay = reduceAnimations ? 0 : idx * 0.02;
@@ -98,12 +93,10 @@ function ProductCard() {
                 transition={{ duration: 0.2 }}
                 className="relative bg-white dark:bg-slate-800 rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg dark:shadow-slate-900/30 h-full flex flex-col transition-all duration-300"
               >
-                {/* Product image and info - clickable for navigation */}
                 <Link
                   to={`/product/${product.id}`}
                   className="relative flex-1 group no-underline block"
                 >
-                  {/* Product image container */}
                   <div className="relative overflow-hidden bg-gradient-to-br from-gray-100 to-gray-200 aspect-square">
                     <motion.img
                       src={product.image}
@@ -117,7 +110,6 @@ function ProductCard() {
                       className="w-full h-full object-cover"
                     />
 
-                    {/* Overlay gradient on hover */}
                     <motion.div
                       animate={
                         isHovered && !reduceAnimations
@@ -128,7 +120,6 @@ function ProductCard() {
                       className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent"
                     />
 
-                    {/* Stock badge */}
                     <motion.div
                       initial={{ scale: 0 }}
                       animate={{ scale: 1 }}
@@ -141,18 +132,15 @@ function ProductCard() {
                             : "bg-red-500/90 text-white"
                       }`}
                     >
-                      {product.stock > 0 ? `${product.stock}in` : "Out"}
+                      {product.stock > 0 ? `${product.stock} in` : "Out"}
                     </motion.div>
                   </div>
 
-                  {/* Content section */}
                   <div className="p-2 xs:p-3 sm:p-4 md:p-5 flex flex-col flex-1">
-                    {/* Title and rating */}
                     <motion.h3 className="text-xs text-[#ccc] sm:text-sm md:text-base lg:text-lg font-bold line-clamp-2 mb-1 sm:mb-2 transition-colors duration-300 hover:text-[#0369a1]">
                       {product.title}
                     </motion.h3>
 
-                    {/* Price and description */}
                     <div className="flex-1 mb-2 sm:mb-3 md:mb-4">
                       <motion.span
                         animate={
@@ -164,6 +152,7 @@ function ProductCard() {
                       >
                         ${product.price}
                       </motion.span>
+
                       {!isHovered && (
                         <motion.p
                           initial={{ opacity: 0 }}
@@ -175,7 +164,6 @@ function ProductCard() {
                       )}
                     </div>
 
-                    {/* Details - expanded on hover */}
                     <motion.div
                       animate={
                         isHovered && !reduceAnimations
@@ -192,7 +180,6 @@ function ProductCard() {
                   </div>
                 </Link>
 
-                {/* Action buttons - outside Link to prevent navigation */}
                 <div className="p-2 xs:p-3 sm:p-4 md:p-5 space-y-1 sm:space-y-2 md:space-y-3 border-t border-gray-200 pt-2 sm:pt-3 md:pt-4">
                   <motion.button
                     whileHover={{ scale: 1.05 }}
@@ -210,7 +197,6 @@ function ProductCard() {
                     {product.stock > 0 ? "Add" : "Out"}
                   </motion.button>
 
-                  {/* Inline quantity controls */}
                   {product.stock > 0 && itemInCart ? (
                     <motion.div
                       initial={{ opacity: 0, y: 10 }}
@@ -221,16 +207,17 @@ function ProductCard() {
                       <motion.button
                         whileHover={{ scale: 1.1 }}
                         whileTap={{ scale: 0.9 }}
-                        onClick={() => {
+                        onClick={() =>
                           updateCartItem(
                             product.id,
                             (cartItems[product.id] ?? 0) - 1,
-                          );
-                        }}
+                          )
+                        }
                         className="flex-1 px-1 sm:px-2 py-0.5 sm:py-1 bg-white dark:bg-slate-600 rounded text-gray-700 dark:text-gray-300 hover:text-red-600 dark:hover:text-red-400 font-bold text-sm transition-colors duration-200"
                       >
                         -
                       </motion.button>
+
                       <motion.div
                         key={cartItems[product.id]}
                         animate={{ scale: [1, 1.2, 1] }}
@@ -239,15 +226,16 @@ function ProductCard() {
                       >
                         {cartItems[product.id]}
                       </motion.div>
+
                       <motion.button
                         whileHover={{ scale: 1.1 }}
                         whileTap={{ scale: 0.9 }}
-                        onClick={() => {
+                        onClick={() =>
                           updateCartItem(
                             product.id,
                             (cartItems[product.id] ?? 0) + 1,
-                          );
-                        }}
+                          )
+                        }
                         className="flex-1 px-1 sm:px-2 py-0.5 sm:py-1 bg-white rounded text-gray-700 hover:text-green-600 font-bold text-sm transition-colors duration-200"
                       >
                         +
