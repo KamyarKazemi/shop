@@ -4,19 +4,22 @@ import { motion } from "motion/react";
 import { useAnimationOptimization } from "../hooks/useAnimationOptimization";
 import { Link } from "react-router-dom";
 
+import img1 from "../assets/gb3.jpg";
+import img2 from "../assets/gw6.jpg";
+import img3 from "../assets/ip17.webp";
+
 function ProductCard() {
   const [hoveredId, setHoveredId] = useState<number | null>(null);
   const { handleCart, cartItems, updateCartItem } = useContext(CartContext);
   const { reduceAnimations } = useAnimationOptimization();
 
-  // STATIC PRODUCTS — NO API / NO REDUX
+  // STATIC PRODUCTS — using your asset paths
   const products = [
     {
       id: 1,
       title: "Static Product One",
       price: 19.99,
-      image:
-        "https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=600",
+      image: img1,
       caption: "A nice static product",
       details: "This is a fixed product with no dynamic data.",
       stock: 10,
@@ -25,8 +28,7 @@ function ProductCard() {
       id: 2,
       title: "Static Product Two",
       price: 29.99,
-      image:
-        "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?q=80&w=600",
+      image: img2,
       caption: "Simple, clean and static.",
       details: "Useful example product with static attributes.",
       stock: 4,
@@ -35,8 +37,7 @@ function ProductCard() {
       id: 3,
       title: "Static Product Three",
       price: 9.99,
-      image:
-        "https://images.unsplash.com/photo-1503602642458-232111445657?q=80&w=600",
+      image: img3,
       caption: "Affordable and static",
       details: "Completely hardcoded product card data.",
       stock: 0,
@@ -45,7 +46,6 @@ function ProductCard() {
 
   return (
     <div className="z-0 min-h-screen bg-gradient-to-br from-gray-50 via-blue-50 to-purple-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 p-4 sm:p-6 lg:p-8 relative overflow-hidden transition-colors duration-300">
-      {/* Background animation */}
       {!reduceAnimations && (
         <>
           <motion.div
@@ -184,9 +184,7 @@ function ProductCard() {
                   <motion.button
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
-                    onClick={() => {
-                      handleCart(product.id);
-                    }}
+                    onClick={() => handleCart(product.id)}
                     disabled={product.stock <= 0}
                     className={`w-full font-semibold py-1.5 sm:py-2 md:py-2.5 rounded-lg sm:rounded-xl transition-all duration-300 text-xs sm:text-sm md:text-base ${
                       product.stock <= 0
