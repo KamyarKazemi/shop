@@ -2,7 +2,7 @@ import Products from "../components/Products";
 import { motion } from "motion/react";
 import { FaShoppingBag, FaTruck, FaAward } from "react-icons/fa";
 import { useAnimationOptimization } from "../hooks/useAnimationOptimization";
-import transition from "../framer/transition";
+import TextType from "../reactbits/TextType";
 
 function Home() {
   const { reduceAnimations } = useAnimationOptimization();
@@ -56,14 +56,30 @@ function Home() {
 
         {/* Content */}
         <div className="relative z-10 text-center px-4 sm:px-8 max-w-4xl mx-auto">
-          <motion.h1
+          {/* <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
             className="text-4xl sm:text-6xl font-bold text-white mb-6 leading-tight"
           >
             Welcome to <span className="text-yellow-300">ShopHub</span>
-          </motion.h1>
+          </motion.h1> */}
+
+          <TextType
+            text={["Welcome to ShopHub", "Let's build some trust together!"]}
+            typingSpeed={110}
+            pauseDuration={1900}
+            showCursor
+            cursorCharacter="_"
+            texts={["Welcome to ShopHub", "Let's build some trust together!"]}
+            deletingSpeed={50}
+            variableSpeedEnabled={false}
+            variableSpeedMin={60}
+            variableSpeedMax={120}
+            cursorBlinkDuration={0.5}
+            as="h1"
+            className="text-4xl sm:text-6xl font-bold text-white mb-6 leading-tight"
+          />
 
           <motion.p
             initial={{ opacity: 0, y: 20 }}

@@ -11,7 +11,7 @@ function ProductCard() {
   const { reduceAnimations } = useAnimationOptimization();
 
   const { products, productsStatus, productsError } = useSelector(
-    (state) => state.fetchAllProductsState
+    (state) => state.fetchAllProductsState,
   );
 
   if (productsStatus === "loading") {
@@ -80,7 +80,6 @@ function ProductCard() {
         {products?.map((product, idx) => {
           const isHovered = hoveredId === product.id;
           const itemInCart = (cartItems[product.id] ?? 0) > 0;
-          // Reduce stagger delay on mobile
           const staggerDelay = reduceAnimations ? 0 : idx * 0.02;
 
           return (
@@ -138,8 +137,8 @@ function ProductCard() {
                         product.stock > 5
                           ? "bg-green-500/90 text-white"
                           : product.stock > 0
-                          ? "bg-orange-500/90 text-white"
-                          : "bg-red-500/90 text-white"
+                            ? "bg-orange-500/90 text-white"
+                            : "bg-red-500/90 text-white"
                       }`}
                     >
                       {product.stock > 0 ? `${product.stock}in` : "Out"}
@@ -225,12 +224,12 @@ function ProductCard() {
                         onClick={() => {
                           updateCartItem(
                             product.id,
-                            (cartItems[product.id] ?? 0) - 1
+                            (cartItems[product.id] ?? 0) - 1,
                           );
                         }}
                         className="flex-1 px-1 sm:px-2 py-0.5 sm:py-1 bg-white dark:bg-slate-600 rounded text-gray-700 dark:text-gray-300 hover:text-red-600 dark:hover:text-red-400 font-bold text-sm transition-colors duration-200"
                       >
-                        −
+                        -
                       </motion.button>
                       <motion.div
                         key={cartItems[product.id]}
@@ -246,7 +245,7 @@ function ProductCard() {
                         onClick={() => {
                           updateCartItem(
                             product.id,
-                            (cartItems[product.id] ?? 0) + 1
+                            (cartItems[product.id] ?? 0) + 1,
                           );
                         }}
                         className="flex-1 px-1 sm:px-2 py-0.5 sm:py-1 bg-white rounded text-gray-700 hover:text-green-600 font-bold text-sm transition-colors duration-200"
